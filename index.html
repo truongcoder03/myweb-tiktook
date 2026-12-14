@@ -3,289 +3,387 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SÓC NÂU • Avatar Review</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SÓC NÂU • Avatar Review V3</title>
 <style>
 *{box-sizing:border-box}
 body{
-margin:0;background:#09090c;color:white;
-font-family:Arial,sans-serif;
-overflow-x:hidden
+margin:0;color:#fff;background:#09090c;
+font-family:Arial,sans-serif;overflow-x:hidden
 }
-main{max-width:520px;margin:auto;padding:12px}
-header{text-align:center;padding:15px}
-small{color:#aaa}
-h1{font-size:23px;color:#ff3855;margin:8px}
-.search{display:flex;gap:7px}
+main{max-width:650px;margin:auto;padding:12px}
+header{text-align:center;padding:15px 0}
+small{color:#ac8791;letter-spacing:2px}
+h1{font-size:25px;color:#ff375b;margin:10px 0}
+form{display:flex;gap:8px}
 input{
-min-width:0;flex:1;padding:14px;
-border:1px solid #67303b;border-radius:12px;
-background:#171219;color:white;font-size:16px
+flex:1;min-width:0;width:100%;padding:15px;
+border:1px solid #723144;border-radius:12px;
+background:#1a1118;color:white;font-size:16px
 }
 button{
-background:#d71942;color:white;
-border:0;border-radius:12px;
-padding:12px;font-weight:bold;cursor:pointer
+border:0;border-radius:12px;background:#c51439;
+color:white;font-weight:bold;padding:14px
 }
 button:disabled{opacity:.5}
 .stage{
-position:relative;height:clamp(250px,40svh,390px);
-overflow:hidden;border:1px solid #602333;
-border-radius:20px;margin-top:14px;
-background:radial-gradient(ellipse,#45101c,#09090d 75%);
-display:grid;place-items:center
+position:relative;isolation:isolate;
+height:clamp(240px,36vh,380px);
+margin-top:15px;overflow:hidden;
+border:1px solid #762039;border-radius:20px;
+display:flex;align-items:center;justify-content:center;
+background:radial-gradient(circle,#5c1024,#120910 65%,#09090c)
 }
 .ring{
-position:absolute;width:220px;height:220px;
-border:3px solid #d91a3e;border-radius:50%;
-box-shadow:0 0 35px #c41439,inset 0 0 25px #81112c;
-animation:spin 12s linear infinite
+position:absolute;width:210px;height:210px;
+border-radius:50%;border:3px solid #ff204e;
+box-shadow:0 0 35px #ff204e,inset 0 0 25px #a91638;
+animation:rotate 12s linear infinite
 }
-.ring:before,.ring:after{
-content:"";position:absolute;width:32px;height:32px;
-background:#ff3155;border-radius:50%;top:12px
+.ring i{
+position:absolute;width:24px;height:24px;
+border-radius:50% 50% 50% 0;background:#ff3155;
+box-shadow:0 0 12px red
 }
-.ring:before{left:24px}
-.ring:after{right:24px;top:auto;bottom:12px}
-@keyframes spin{to{transform:rotate(360deg)}}
+.ring i:nth-child(1){top:8px;left:35px}
+.ring i:nth-child(2){bottom:8px;left:35px}
+.ring i:nth-child(3){right:0;top:90px}
+@keyframes rotate{to{transform:rotate(360deg)}}
 #avatar{
-position:relative;width:100%;height:94%;
+position:relative;width:95%;height:98%;
 object-fit:contain;z-index:2;
-filter:drop-shadow(0 5px 18px #ee174455);
+filter:drop-shadow(0 10px 15px #000);
 animation:float 4s ease-in-out infinite
 }
-@keyframes float{
-50%{transform:translateY(-7px)}
+@keyframes float{50%{transform:translateY(-5px)}}
+.platform{
+position:absolute;bottom:12px;width:70%;height:32px;
+border:2px solid #fd3157;border-radius:50%;
+box-shadow:0 0 20px #ff153c;background:#400d1a
 }
 .info{text-align:center;padding:12px}
-#name{font-size:21px;font-weight:bold}
-#user{color:#aaa;font-size:13px;margin:6px}
-a{color:inherit;text-decoration:none}
-.profile{display:inline-block;padding:8px;color:#ff6680;font-size:13px}
+#name{font-size:23px;font-weight:bold}
+#username{font-size:12px;color:#b9a2ab;margin:5px}
 .stats{
-display:flex;justify-content:space-between;
-background:#1b1117;border:1px solid #4e2630;
-border-radius:13px;padding:14px
+display:grid;grid-template-columns:1fr 1fr;
+gap:8px;margin-bottom:12px
 }
-#total{color:#ff5270;font-weight:bold}
-h2{font-size:15px;margin-top:20px}
+.stat{
+background:#1d1219;border:1px solid #522335;
+border-radius:12px;padding:12px;text-align:center
+}
+.stat b{display:block;font-size:22px;margin-top:5px}
+#total{color:#72efa9}
+h2{font-size:15px;letter-spacing:1px}
+#status{font-size:12px;color:#c5a6b0;line-height:1.5}
 #items{
 display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
 gap:8px
 }
 .item{
-min-width:0;background:#17171d;
-border:1px solid #333039;border-radius:12px;
-padding:7px;display:flex;flex-direction:column
+min-width:0;border:1px solid #40303b;
+background:#18151c;border-radius:12px;
+padding:8px;text-decoration:none;color:#fff;
+display:flex;flex-direction:column
 }
 .item img{
 width:100%;aspect-ratio:1;object-fit:contain;
-border-radius:8px;background:#25252d
+background:#27222c;border-radius:8px
 }
-.item b{
-font-size:11px;line-height:1.4;
-overflow-wrap:anywhere;margin:7px 0
-}
-.price{color:#6ee7ab;font-size:12px;margin-top:auto}
-#status{font-size:12px;color:#aaa;line-height:1.6}
-footer{text-align:center;color:#666;font-size:11px;padding:25px}
+.item b{font-size:11px;line-height:1.4;
+overflow-wrap:anywhere;margin:8px 0}
+.price{font-size:12px;color:#72efa9;margin-top:auto}
+footer{text-align:center;padding:25px 0;
+color:#79505e;font-size:11px}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
 <header>
-<small>TRUONGCODER_03 • ITACHI EDITION</small>
-<h1>AVATAR SHOWCASE</h1>
-<small>SÓC NÂU 🐿️</small>
+<small>TRUONGCODER_03</small>
+<h1>AVATAR REVIEW V3</h1>
+<small>ITACHI EDITION • SÓC NÂU</small>
 </header>
 
-<form class="search" id="search">
-<input id="query" placeholder="Username hoặc ID Roblox" required>
-<button id="btn">TÌM</button>
+<form id="search">
+<input id="query" placeholder="Username hoặc ID Roblox"
+autocomplete="off" required>
+<button id="btn">TÌM KIẾM</button>
 </form>
 
 <div class="stage">
-<div class="ring"></div>
-<img id="avatar" alt="" hidden>
+<div class="ring"><i></i><i></i><i></i></div>
+<div class="platform"></div>
+<img id="avatar" alt="Avatar Roblox" hidden>
 </div>
 
 <div class="info">
 <div id="name">Chưa chọn nhân vật</div>
-<div id="user"></div>
-<a id="profile" class="profile" target="_blank" rel="noopener" hidden>Xem hồ sơ / 3D ↗</a>
+<div id="username"></div>
 </div>
 
 <div class="stats">
-<span>Tổng giá đã xác định</span>
-<span id="total">0 R$</span>
+<div class="stat">
+<small>VẬT PHẨM</small>
+<b id="count">0</b>
+</div>
+<div class="stat">
+<small>GIÁ ROBUX</small>
+<b id="total">—</b>
+</div>
 </div>
 
-<h2>TRANG PHỤC ĐANG MẶC • <span id="count">0</span></h2>
-<p id="status">Nhập username Roblox để bắt đầu.</p>
+<h2>TRANG PHỤC ĐANG MẶC</h2>
+<p id="status">Nhập tên Roblox để bắt đầu.</p>
 <div id="items"></div>
+
 <footer>TRUONGCODER_03 © SÓC NÂU</footer>
 </main>
 
 <script>
 const $=id=>document.getElementById(id);
-const api={
-users:'https://users.roproxy.com',
-avatar:'https://avatar.roproxy.com',
-thumb:'https://thumbnails.roproxy.com',
-economy:'https://economy.roproxy.com',
-catalog:'https://catalog.roproxy.com'
-};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const cache=new Map();
+let cooldown=0;
 
-async function get(url){
-const r=await fetch(url);
-if(!r.ok)throw new Error('API HTTP '+r.status);
-return r.json();
+async function api(service,path){
+const url='https://'+service+'.roproxy.com'+path;
+const saved=cache.get(url);
+
+if(saved && Date.now()-saved.time<300000){
+return saved.data;
 }
 
-function sleep(ms){
-return new Promise(r=>setTimeout(r,ms));
+for(let attempt=0;attempt<2;attempt++){
+if(Date.now()<cooldown){
+throw Error('API đang giới hạn. Hãy thử lại sau.');
 }
 
-async function avatarImage(id){
-for(let i=0;i<4;i++){
-const a=await get(api.thumb+
+const r=await fetch(url,{credentials:'omit'});
+
+if(r.status===429){
+const header=r.headers.get('Retry-After');
+const seconds=header && /^\d+$/.test(header)
+? Number(header):15;
+
+cooldown=Date.now()+Math.max(15,seconds)*1000;
+
+if(attempt===0 && seconds<=15){
+$('status').textContent='API giới hạn. Đang chờ thử lại...';
+await sleep(15500);
+continue;
+}
+throw Error('API 429: Roblox hoặc proxy đang giới hạn.');
+}
+
+if(!r.ok){
+throw Error(service+' HTTP '+r.status);
+}
+
+const data=await r.json();
+cache.set(url,{time:Date.now(),data});
+return data;
+}
+throw Error('Không tải được dữ liệu.');
+}
+
+async function findUser(q){
+if(/^\d+$/.test(q)){
+return api('users','/v1/users/'+q);
+}
+
+const data=await api('users',
+'/v1/users/search?keyword='+encodeURIComponent(q)+'&limit=10');
+
+const user=data.data?.find(u=>
+u.name.toLowerCase()===q.toLowerCase());
+
+if(!user){
+throw Error('Không tìm thấy username. Hãy thử User ID.');
+}
+return user;
+}
+
+async function loadAvatar(id){
+const data=await api('thumbnails',
 '/v1/users/avatar?userIds='+id+
 '&size=420x420&format=Png&isCircular=false');
-const url=a.data?.[0]?.imageUrl;
-if(url)return url;
-await sleep(1000);
-}
-throw new Error('Chưa tải được ảnh avatar');
+
+const url=data.data?.[0]?.imageUrl;
+if(!url)throw Error('Ảnh nhân vật chưa sẵn sàng.');
+
+$('avatar').src=url;
+$('avatar').hidden=false;
 }
 
-async function priceInfo(id){
+async function getAssets(id){
 try{
-const p=await get(api.economy+
+const data=await api('avatar',
+'/v4/avatar/users/'+id);
+
+if(Array.isArray(data.assets))return data.assets;
+}catch(e){
+if(cooldown>Date.now())throw e;
+}
+
+const data=await api('avatar',
+'/v1/users/'+id+'/avatar');
+
+if(!Array.isArray(data.assets)){
+throw Error('API không trả về danh sách đồ.');
+}
+return data.assets;
+}
+
+async function getPrice(id){
+const data=await api('economy',
 '/v2/assets/'+id+'/details');
-if(p.IsForSale===false)return {label:'Ngừng bán',value:0};
-if(p.IsForSale===true &&
-typeof p.PriceInRobux==='number'){
+
+if(data.IsForSale===false){
+return {label:'Ngừng bán',value:null};
+}
+
+if(data.IsForSale===true &&
+typeof data.PriceInRobux==='number'){
+const n=data.PriceInRobux;
 return {
-label:p.PriceInRobux===0?'Miễn phí':p.PriceInRobux.toLocaleString('vi-VN')+' R$',
-value:p.PriceInRobux
+label:n===0?'Miễn phí':n.toLocaleString('vi-VN')+' R$',
+value:n
 };
 }
-}catch(e){}
-try{
-const p=await get(api.catalog+
-'/v1/catalog/items/'+id+'/details?itemType=Asset');
-if(typeof p.price==='number'&&!p.priceStatus){
-return {label:p.price===0?'Miễn phí':p.price+' R$',value:p.price};
+return {label:'Chưa rõ giá',value:null};
 }
-}catch(e){}
-return {label:'Chưa rõ giá',value:0};
+
+function createCard(a){
+const link=document.createElement('a');
+link.className='item';
+link.href='https://www.roblox.com/catalog/'+a.id;
+link.target='_blank';
+link.rel='noopener';
+
+const img=document.createElement('img');
+img.alt='Ảnh vật phẩm';
+img.loading='lazy';
+
+const name=document.createElement('b');
+name.textContent=a.name||'Vật phẩm '+a.id;
+
+const price=document.createElement('span');
+price.className='price';
+price.textContent='Chưa rõ giá';
+
+link.append(img,name,price);
+$('items').append(link);
+
+return {img,price};
 }
 
 $('search').addEventListener('submit',async e=>{
 e.preventDefault();
+
 const q=$('query').value.trim().replace(/^@/,'');
 if(!q)return;
+
 $('btn').disabled=true;
 $('items').replaceChildren();
-$('total').textContent='0 R$';
-$('count').textContent='0';
 $('avatar').hidden=true;
-$('profile').hidden=true;
+$('avatar').removeAttribute('src');
 $('name').textContent='Đang tìm...';
-$('user').textContent='';
+$('username').textContent='';
+$('count').textContent='0';
+$('total').textContent='—';
 $('status').textContent='Đang kết nối Roblox...';
 
 try{
-let u;
-if(/^\d+$/.test(q)){
-u=await get(api.users+'/v1/users/'+q);
-}else{
-const s=await get(api.users+
-'/v1/users/search?keyword='+encodeURIComponent(q)+'&limit=10');
-u=s.data?.find(x=>x.name.toLowerCase()===q.toLowerCase());
-if(!u)throw new Error('Không tìm thấy username chính xác. Thử nhập ID.');
+const user=await findUser(q);
+
+$('name').textContent=user.displayName||user.name;
+$('username').textContent='@'+user.name+' • ID: '+user.id;
+
+let warnings=[];
+
+try{
+await loadAvatar(user.id);
+}catch(e){
+warnings.push('Chưa tải được ảnh avatar.');
 }
 
-$('name').textContent=u.displayName||u.name;
-$('user').textContent='@'+u.name+' • ID: '+u.id;
-$('profile').href='https://www.roblox.com/users/'+u.id+'/profile';
-$('profile').hidden=false;
+$('status').textContent='Đang lấy trang phục...';
 
-avatarImage(u.id).then(url=>{
-$('avatar').src=url;
-$('avatar').hidden=false;
-}).catch(()=>{
-$('user').textContent+=' • Lỗi tải ảnh';
-});
-
-const av=await get(api.avatar+
-'/v1/users/'+u.id+'/avatar');
-
-const assets=[...new Map(
-(av.assets||[]).map(a=>[a.id,a])
-).values()];
+let assets=await getAssets(user.id);
+assets=[...new Map(assets.map(a=>[a.id,a])).values()];
 
 $('count').textContent=assets.length;
-$('status').textContent='Đang tải ảnh và giá vật phẩm...';
 
-let sum=0;
-let unknown=0;
-let pictures={};
+const cards=new Map();
+for(const a of assets){
+cards.set(a.id,createCard(a));
+}
 
 for(let i=0;i<assets.length;i+=50){
-try{
 const ids=assets.slice(i,i+50).map(a=>a.id).join(',');
-const t=await get(api.thumb+
+
+try{
+const pictures=await api('thumbnails',
 '/v1/assets?assetIds='+ids+
 '&size=150x150&format=Png&isCircular=false');
-for(const x of t.data||[]){
-pictures[x.targetId]=x.imageUrl;
+
+for(const p of pictures.data||[]){
+if(p.imageUrl && cards.has(p.targetId)){
+cards.get(p.targetId).img.src=p.imageUrl;
 }
-}catch(e){}
+}
+}catch(e){
+warnings.push('Một số ảnh đồ chưa tải được.');
+break;
+}
 }
 
-const cards=assets.map(a=>{
-const card=document.createElement('a');
-card.className='item';
-card.href='https://www.roblox.com/catalog/'+a.id;
-card.target='_blank';
-card.rel='noopener';
+let total=0;
+let known=0;
+let unknown=0;
 
-const img=document.createElement('img');
-img.alt=a.name||'Vật phẩm Roblox';
-img.loading='lazy';
-if(pictures[a.id])img.src=pictures[a.id];
+for(let i=0;i<assets.length;i++){
+if(Date.now()<cooldown){
+unknown+=assets.length-i;
+break;
+}
 
-const title=document.createElement('b');
-title.textContent=a.name||'Asset '+a.id;
-const price=document.createElement('span');
-price.className='price';
-price.textContent='Đang lấy giá...';
-card.append(img,title,price);
-$('items').append(card);
-return price;
-});
+const a=assets[i];
+$('status').textContent=
+'Đang lấy giá '+(i+1)+'/'+assets.length;
 
-for(let i=0;i<assets.length;i+=3){
-await Promise.all(assets.slice(i,i+3).map(async(a,j)=>{
-const p=await priceInfo(a.id);
-cards[i+j].textContent=p.label;
-sum+=p.value;
-if(p.label==='Chưa rõ giá')unknown++;
-$('total').textContent=sum.toLocaleString('vi-VN')+' R$';
-}));
+try{
+const p=await getPrice(a.id);
+cards.get(a.id).price.textContent=p.label;
+
+if(p.value!==null){
+total+=p.value;
+known++;
+$('total').textContent=
+total.toLocaleString('vi-VN')+' R$';
+}else if(p.label==='Chưa rõ giá'){
+unknown++;
+}
+}catch(e){
+unknown++;
+}
+
+await sleep(500);
 }
 
 $('status').textContent=
-'Đã tải '+assets.length+' vật phẩm. '+
+'Đã tìm thấy '+assets.length+' vật phẩm. '+
 (unknown?unknown+' món chưa rõ giá. ':'')+
-'Tổng chỉ tính giá bán lẻ xác định được, chưa tính giá bundle.';
+warnings.join(' ')+
+' Tổng chỉ tính giá bán lẻ đã xác định, không gồm giá bundle.';
 
-}catch(err){
-$('status').textContent='Lỗi: '+err.message;
+}catch(e){
 if($('name').textContent==='Đang tìm...'){
 $('name').textContent='Không tải được tài khoản';
 }
+$('status').textContent='Lỗi: '+e.message;
 }finally{
 $('btn').disabled=false;
 }
