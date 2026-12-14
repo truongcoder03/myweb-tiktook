@@ -1,540 +1,1253 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>SÓC NÂU | ITACHI CINEMATIC</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>SÓC NÂU • Uchiha Avatar Showcase</title>
 <style>
+:root{
+  --bg:#07070b;
+  --panel:rgba(14,13,19,.78);
+  --panel-2:rgba(22,18,27,.85);
+  --stroke:rgba(255,94,120,.18);
+  --text:#f7f2f4;
+  --muted:#bba7b1;
+  --accent:#ff385f;
+  --accent-2:#8f0f29;
+  --good:#7be8ba;
+  --shadow:0 18px 60px rgba(0,0,0,.45);
+}
 *{box-sizing:border-box}
-:root{color-scheme:dark}
-body{
-margin:0;background:#08070a;color:#fff;
-font-family:Arial,sans-serif;
-overflow-x:hidden
+html,body{
+  margin:0;
+  background:radial-gradient(circle at top,#240711 0%,#08080c 45%,#050508 100%);
+  color:var(--text);
+  font-family:Inter,Arial,Helvetica,sans-serif;
+  min-height:100%;
 }
-.wall{
-position:fixed;inset:0;z-index:-5;
-background:
-linear-gradient(180deg,#08070a44,#08070add),
-url('https://w.wallhaven.cc/full/x6/wallhaven-x6195o.jpg')
-center/cover no-repeat;
+body{overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:0}
+
+.backdrop,.backdrop::before,.backdrop::after{
+  position:fixed;inset:0;z-index:-3;content:"";
 }
-#fx{
-position:fixed;inset:0;width:100%;height:100%;
-pointer-events:none;z-index:8
+.backdrop{
+  background:
+    radial-gradient(ellipse at 70% 18%, rgba(228,26,70,.24), transparent 30%),
+    radial-gradient(ellipse at 15% 85%, rgba(139,12,40,.16), transparent 32%),
+    linear-gradient(180deg,#09090e 0%,#09070a 100%);
 }
-main{width:min(100%,1000px);margin:auto;padding:14px}
-header{padding:20px 0;text-align:center}
+.backdrop::before{
+  background:
+    radial-gradient(circle at 72% 18%, rgba(255,65,99,.45), rgba(137,10,36,.18) 42%, transparent 44%);
+  filter:blur(4px);
+}
+.backdrop::after{
+  background:
+    linear-gradient(180deg, rgba(0,0,0,.2), rgba(0,0,0,.6)),
+    radial-gradient(circle at 72% 18%, rgba(255,92,120,.25), transparent 26%);
+}
+
+.app{
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:280px 1fr;
+  gap:20px;
+  max-width:1500px;
+  margin:0 auto;
+  padding:20px;
+}
+
+.sidebar{
+  position:sticky;
+  top:20px;
+  height:calc(100svh - 40px);
+  border:1px solid var(--stroke);
+  border-radius:30px;
+  background:linear-gradient(180deg,rgba(10,10,15,.92),rgba(10,10,15,.7));
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(18px);
+  padding:20px;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  overflow:hidden;
+}
 .brand{
-font-size:10px;letter-spacing:4px;color:#ff6779
+  display:flex;
+  gap:14px;
+  align-items:center;
+  padding-bottom:14px;
+  border-bottom:1px solid rgba(255,255,255,.06);
 }
-h1{
-font-size:clamp(25px,6vw,45px);
-letter-spacing:3px;margin:12px 0 5px;
-text-shadow:0 0 30px #dd003c
+.brand-mark{
+  width:54px;height:54px;border-radius:18px;
+  display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 35%,#ff5f79,#7e081f 70%);
+  box-shadow:0 0 30px rgba(255,55,95,.4);
 }
-.subtitle{
-font-size:11px;letter-spacing:5px;color:#aaa
+.brand-mark svg{width:40px;height:40px}
+.brand h1{margin:0;font-size:24px;letter-spacing:.03em}
+.brand p{
+  margin:4px 0 0;
+  color:var(--muted);
+  font-size:12px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
 }
-.panel{
-background:#0d0b11d9;
-border:1px solid #ffffff20;
-border-radius:20px;
-backdrop-filter:blur(16px);
-box-shadow:0 20px 60px #0008;
-overflow:hidden
+.nav-section-title{
+  font-size:11px;
+  color:#ad95a0;
+  letter-spacing:.28em;
+  text-transform:uppercase;
+  margin-bottom:8px;
 }
-form{display:flex;gap:8px;padding:12px}
-input{
-flex:1;min-width:0;padding:15px;
-border:1px solid #67404b;
-border-radius:10px;background:#161017;
-color:white;font-size:16px;outline:none
+.nav{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
 }
-input:focus{border-color:#ff3155;box-shadow:0 0 15px #ff315533}
-button{
-border:0;background:linear-gradient(135deg,#ec1846,#800521);
-color:#fff;padding:14px;border-radius:10px;
-font-weight:bold;cursor:pointer
+.nav-btn{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px 16px;
+  border-radius:16px;
+  background:transparent;
+  border:1px solid transparent;
+  color:#e8d8df;
+  transition:.25s;
 }
-button:disabled{opacity:.5}
+.nav-btn:hover,.nav-btn.active{
+  background:linear-gradient(180deg,rgba(255,60,98,.12),rgba(255,60,98,.05));
+  border-color:rgba(255,75,108,.25);
+  box-shadow:inset 0 0 0 1px rgba(255,100,130,.05),0 10px 28px rgba(0,0,0,.2);
+}
+.nav-btn .dot{
+  width:10px;height:10px;border-radius:50%;
+  background:linear-gradient(180deg,#ff5478,#8f0f29);
+  box-shadow:0 0 12px rgba(255,73,111,.45);
+}
+.side-card{
+  margin-top:auto;
+  padding:18px;
+  border:1px solid var(--stroke);
+  border-radius:22px;
+  background:linear-gradient(180deg,rgba(34,11,18,.72),rgba(14,11,16,.82));
+  overflow:hidden;
+  position:relative;
+}
+.side-card::before{
+  content:"";
+  position:absolute;
+  inset:-40% -10% auto auto;
+  width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,#ff4668 0%,transparent 70%);
+  opacity:.14;
+}
+.side-card small{
+  display:block;
+  color:#ffbdca;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  font-size:10px;
+  margin-bottom:10px;
+}
+.side-card h3{margin:0 0 10px;font-size:22px;line-height:1.1}
+.side-card p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+
+.main{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+  min-width:0;
+}
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+.crumb{color:#cdb8c0;font-size:14px}
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.pill{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:12px 16px;
+  border-radius:14px;
+  border:1px solid var(--stroke);
+  background:rgba(10,10,14,.58);
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(16px);
+}
+.pill .badge{
+  padding:5px 10px;
+  border-radius:999px;
+  background:rgba(255,74,111,.14);
+  color:#ff8fa7;
+  font-size:12px;
+}
+
+.hero{
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  min-height:420px;
+  border:1px solid var(--stroke);
+  border-radius:32px;
+  overflow:hidden;
+  background:linear-gradient(90deg,rgba(9,8,13,.96),rgba(11,10,16,.7) 60%,rgba(0,0,0,.1));
+  box-shadow:var(--shadow);
+  position:relative;
+}
+.hero::before{
+  content:"";
+  position:absolute;inset:0;
+  background:
+    linear-gradient(135deg,rgba(255,49,84,.08),transparent 35%),
+    radial-gradient(circle at 75% 22%,rgba(255,44,83,.3),transparent 28%);
+  pointer-events:none;
+}
+.hero-copy{
+  padding:40px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  position:relative;
+  z-index:2;
+}
+.eyebrow{
+  color:#ff9db0;
+  font-size:12px;
+  letter-spacing:.34em;
+  text-transform:uppercase;
+  margin-bottom:16px;
+}
+.hero-title{
+  font-size:clamp(36px,4vw,72px);
+  line-height:.95;
+  margin:0;
+  font-weight:800;
+  letter-spacing:-.03em;
+}
+.hero-title em{
+  color:#ff6f86;
+  font-style:italic;
+  text-shadow:0 0 28px rgba(255,72,108,.18);
+}
+.hero-sub{
+  max-width:720px;
+  margin:18px 0 0;
+  color:#c9b8bf;
+  font-size:17px;
+  line-height:1.7;
+}
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:24px;
+}
+.btn{
+  appearance:none;
+  border:1px solid var(--stroke);
+  background:rgba(255,255,255,.03);
+  color:var(--text);
+  padding:14px 18px;
+  border-radius:16px;
+  cursor:pointer;
+  transition:.25s;
+  font-weight:700;
+}
+.btn.primary{
+  background:linear-gradient(135deg,#f03f66,#8e0f28);
+  border-color:rgba(255,90,120,.28);
+  box-shadow:0 12px 32px rgba(240,63,102,.24);
+}
+.btn:hover{transform:translateY(-2px)}
+
+.hero-visual{position:relative;overflow:hidden}
+.hero-visual .moon{
+  position:absolute;
+  inset:auto 17% 58% auto;
+  width:min(42vw,340px);
+  aspect-ratio:1;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#ff728a 0%,#9b0a25 58%,#29020a 74%,transparent 76%);
+  box-shadow:0 0 80px rgba(255,73,111,.45),0 0 180px rgba(255,46,90,.15);
+}
+.hero-visual .fog{
+  position:absolute;
+  inset:auto -6% 0 -8%;
+  height:58%;
+  background:radial-gradient(ellipse at 50% 100%,rgba(182,24,56,.2) 0%,rgba(23,7,14,.12) 36%,transparent 70%);
+  filter:blur(20px);
+}
+.hero-visual .visual-frame{
+  position:absolute;
+  right:0;bottom:0;top:0;width:100%;
+  display:grid;place-items:end center;
+}
+.hero-visual img.hero-art{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:.96;
+  mix-blend-mode:screen;
+  filter:saturate(1.1) contrast(1.05);
+}
+
+.search-card,.profile-card,.wardrobe-card,.history-card{
+  border:1px solid var(--stroke);
+  background:linear-gradient(180deg,rgba(15,14,20,.9),rgba(13,12,18,.72));
+  border-radius:28px;
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(18px);
+}
+.search-card{padding:18px}
+.search-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:14px;
+  margin-bottom:14px;
+}
+.search-head h2,.panel-title{margin:0;font-size:24px}
+.search-head p,.muted{margin:6px 0 0;color:var(--muted);font-size:14px}
+
+.search-form{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:12px;
+}
+.input-wrap{position:relative}
+.input-wrap input{
+  width:100%;
+  padding:18px 18px 18px 54px;
+  border-radius:18px;
+  border:1px solid rgba(255,112,139,.16);
+  background:rgba(255,255,255,.03);
+  color:#fff;
+  outline:none;
+  font-size:17px;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.02);
+}
+.input-wrap input:focus{
+  border-color:rgba(255,94,120,.34);
+  box-shadow:0 0 0 3px rgba(255,70,106,.08),0 0 24px rgba(255,70,106,.1);
+}
+.input-wrap .icon{
+  position:absolute;
+  left:18px;top:50%;
+  transform:translateY(-50%);
+  width:22px;height:22px;opacity:.8;
+}
+.search-button{
+  min-width:180px;
+  border-radius:18px;
+  font-size:16px;
+  font-weight:800;
+  border:1px solid rgba(255,102,132,.22);
+  background:linear-gradient(135deg,#f44768,#8f0f29);
+  color:#fff;
+  box-shadow:0 16px 38px rgba(255,70,106,.25);
+}
+
+.dashboard{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:20px;
+}
+.profile-card{
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  min-width:0;
+}
+.profile-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+.profile-content{
+  display:grid;
+  grid-template-columns:minmax(280px,360px) 1fr;
+  gap:18px;
+  min-width:0;
+}
+
 .stage{
-height:clamp(260px,40svh,430px);
-position:relative;isolation:isolate;
-overflow:hidden;display:grid;place-items:center;
-background:radial-gradient(ellipse,#60112088,#08070ad9 75%)
+  position:relative;
+  min-height:420px;
+  border-radius:26px;
+  overflow:hidden;
+  border:1px solid rgba(255,105,135,.14);
+  background:
+    radial-gradient(circle at 50% 35%, rgba(255,72,108,.18), transparent 18%),
+    linear-gradient(180deg,rgba(9,8,13,.92),rgba(17,11,18,.9));
+  display:grid;
+  place-items:center;
+  isolation:isolate;
 }
-.moon{
-position:absolute;width:235px;height:235px;
-background:radial-gradient(circle,#ff5464,#9d0926 65%,#480416);
-border-radius:50%;opacity:.7;
-box-shadow:0 0 65px #d30039;
-animation:pulse 5s infinite alternate
+.stage .red-moon{
+  position:absolute;
+  width:240px;height:240px;border-radius:50%;
+  top:38px;
+  background:radial-gradient(circle at 35% 35%,#ff6e88 0%,#a10d27 56%,#26020a 74%,transparent 76%);
+  box-shadow:0 0 70px rgba(255,79,116,.33);
 }
-@keyframes pulse{
-to{box-shadow:0 0 95px #ff003b;opacity:.9}
+.stage .ring{
+  position:absolute;
+  width:280px;height:280px;border-radius:50%;
+  border:2px solid rgba(255,105,136,.18);
+  box-shadow:inset 0 0 40px rgba(255,71,107,.08),0 0 44px rgba(255,61,96,.08);
+  animation:spin 16s linear infinite;
 }
-.eye{
-position:absolute;width:220px;height:220px;
-animation:rotate 14s linear infinite;
-opacity:.9
+.stage .ring::before,.stage .ring::after{
+  content:"";
+  position:absolute;
+  width:26px;height:26px;
+  border-radius:50% 50% 50% 4px;
+  background:linear-gradient(180deg,#ff6a84,#920e27);
+  box-shadow:0 0 12px rgba(255,73,111,.45);
 }
-@keyframes rotate{to{transform:rotate(360deg)}}
-.floor{
-position:absolute;bottom:15px;width:65%;height:45px;
-border:2px solid #f83c61;border-radius:50%;
-background:#280711;
-box-shadow:0 0 30px #ff003b,inset 0 0 30px #ff003b
+.stage .ring::before{top:16px;left:36px;transform:rotate(18deg)}
+.stage .ring::after{bottom:18px;right:38px;transform:rotate(210deg)}
+
+.stage .pedestal{
+  position:absolute;
+  bottom:28px;
+  width:70%;height:42px;
+  border-radius:999px;
+  border:1px solid rgba(255,92,121,.42);
+  background:radial-gradient(ellipse at center,rgba(255,44,82,.26),rgba(34,10,18,.28) 70%);
+  box-shadow:0 0 24px rgba(255,58,97,.2),inset 0 0 30px rgba(255,60,96,.16);
 }
-.floor:after{
-content:"";position:absolute;inset:7px;
-border:1px dashed #ff5778;border-radius:50%
+.stage .pedestal::after{
+  content:"";
+  position:absolute;
+  inset:7px;
+  border-radius:999px;
+  border:1px dashed rgba(255,157,180,.35);
 }
-#avatar{
-position:absolute;bottom:12px;height:96%;
-width:94%;object-fit:contain;
-filter:drop-shadow(0 10px 15px #000);
-z-index:3
+.avatar-wrap{
+  position:absolute;
+  inset:18px 18px 36px;
+  display:grid;
+  place-items:end center;
 }
-#avatar.reveal{
-animation:reveal 1.3s ease both,float 5s 1.3s ease-in-out infinite
+#avatarImage{
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  filter:drop-shadow(0 24px 50px rgba(0,0,0,.45));
+  opacity:0;
+  transform:translateY(10px) scale(.98);
+  transition:.7s cubic-bezier(.2,.6,.1,1);
 }
-@keyframes reveal{
-from{opacity:0;transform:scale(1.3);filter:blur(24px)}
-to{opacity:1;transform:scale(1)}
+#avatarImage.show{
+  opacity:1;
+  transform:translateY(0) scale(1);
 }
-@keyframes float{50%{transform:translateY(-6px)}}
-.stage-label{
-position:absolute;top:14px;left:14px;
-font-size:9px;letter-spacing:3px;color:#eea4ae
+.stage.loading .scanner{opacity:1;animation:scanner 1.9s linear infinite}
+.scanner{
+  position:absolute;
+  left:0;right:0;top:-10%;
+  height:3px;
+  background:linear-gradient(90deg,transparent,rgba(255,109,140,.95),transparent);
+  filter:drop-shadow(0 0 18px rgba(255,73,111,.8));
+  opacity:0;
 }
-.scan{
-position:absolute;left:0;right:0;height:2px;top:0;
-background:#ff4969;
-box-shadow:0 0 20px 4px #ff003b;
-opacity:0
+@keyframes scanner{to{top:105%}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.profile-info{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  min-width:0;
 }
-.busy .scan{opacity:1;animation:scan 2s infinite}
-@keyframes scan{to{top:100%}}
-.smoke{
-position:absolute;inset:0;opacity:.45;
-background:
-radial-gradient(ellipse at 20% 85%,#c8003755,transparent 40%),
-radial-gradient(ellipse at 80% 85%,#ee003d55,transparent 40%);
-filter:blur(16px);
-animation:smoke 6s ease-in-out infinite alternate
+.identity{
+  padding:18px;
+  border:1px solid rgba(255,255,255,.05);
+  border-radius:22px;
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));
 }
-@keyframes smoke{to{transform:translateY(-35px) scale(1.2)}}
-.info{text-align:center;padding:18px}
-#name{font-size:25px;font-weight:900}
-#username{color:#aaa;font-size:12px;margin:8px}
-#profile{color:#ff6b85;font-size:12px;text-decoration:none}
-.section{margin-top:14px;padding:14px}
-.heading{
-display:flex;align-items:center;
-justify-content:space-between;gap:8px
+.identity h3{
+  margin:0;
+  font-size:clamp(22px,2vw,34px);
+  line-height:1.1;
 }
-h2{font-size:14px;letter-spacing:2px}
-#count{
-background:#541022;color:#ff9ab0;
-border-radius:20px;padding:5px 10px;font-size:11px
+.identity .handle{
+  margin-top:8px;
+  color:#ff9db0;
+  font-size:14px;
+  letter-spacing:.08em;
 }
-#items{
-display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-gap:9px
+.identity .bio{
+  margin-top:12px;
+  color:#c7b8be;
+  line-height:1.7;
+  font-size:14px;
 }
-.item{
-min-width:0;background:linear-gradient(145deg,#211820,#100e14);
-border:1px solid #ffffff15;border-radius:12px;
-padding:8px;color:white;text-decoration:none;
-animation:cardIn .6s both
+.quick-stats{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
 }
-.item img{
-width:100%;aspect-ratio:1;
-object-fit:contain;background:#ffffff06;
-border-radius:9px
+.stat-box{
+  padding:16px;
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,.05);
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));
+  min-width:0;
 }
-.item b{
-display:block;font-size:11px;
-line-height:1.5;overflow-wrap:anywhere;margin:5px 0
+.stat-label{
+  font-size:12px;
+  color:#a997a0;
+  letter-spacing:.14em;
+  text-transform:uppercase;
 }
-@keyframes cardIn{
-from{opacity:0;transform:translateY(20px)}
-to{opacity:1;transform:translateY(0)}
+.stat-value{
+  margin-top:10px;
+  font-size:28px;
+  font-weight:800;
+  line-height:1;
 }
-#status{font-size:12px;color:#bd9da7;line-height:1.6}
-footer{
-text-align:center;padding:25px;
-font-size:10px;letter-spacing:3px;color:#94616e
+.stat-sub{margin-top:6px;color:#cebcc3;font-size:13px}
+.status-line{
+  padding:14px 16px;
+  border-radius:18px;
+  border:1px solid rgba(255,255,255,.05);
+  background:rgba(255,255,255,.03);
+  color:#cfbac2;
+  line-height:1.6;
+  font-size:14px;
+  min-height:72px;
 }
-#cinema{
-position:fixed;inset:0;z-index:20;
-background:#080206e8;
-display:grid;place-items:center;
-pointer-events:none;opacity:0;
-visibility:hidden
+.link-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
 }
-#cinema.play{
-visibility:visible;
-animation:cinema 1.6s ease both
+.link-chip{
+  padding:12px 14px;
+  border:1px solid rgba(255,115,142,.14);
+  border-radius:16px;
+  background:rgba(255,255,255,.03);
+  color:#ffe0e8;
+  font-weight:700;
 }
-@keyframes cinema{
-0%{opacity:0}
-25%,55%{opacity:1}
-100%{opacity:0}
+
+.wardrobe-card{
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  min-width:0;
 }
-#cinema svg{
-width:min(75vw,500px);
-filter:drop-shadow(0 0 35px red);
-animation:zoomEye 1.6s ease both
+.wardrobe-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
 }
-@keyframes zoomEye{
-from{transform:scale(.4)}
-to{transform:scale(2.8) rotate(35deg)}
+.count-badge{
+  padding:8px 12px;
+  border-radius:999px;
+  background:rgba(255,70,106,.12);
+  border:1px solid rgba(255,108,138,.14);
+  color:#ff9bb0;
+  font-size:13px;
+  font-weight:700;
 }
-[hidden]{display:none!important}
-@media(min-width:800px){
-#items{grid-template-columns:repeat(6,minmax(0,1fr))}
+#itemsGrid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
 }
-@media(prefers-reduced-motion:reduce){
-*,*:before,*:after{animation:none!important}
-#cinema{display:none!important}
+.item-card{
+  position:relative;
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,.06);
+  background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.018));
+  overflow:hidden;
+  min-width:0;
+  transform:translateY(20px);
+  opacity:0;
+  animation:itemIn .55s forwards;
+}
+.item-card::before{
+  content:"";
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent,rgba(255,47,84,.05));
+  pointer-events:none;
+}
+.item-card .thumb{
+  aspect-ratio:1;
+  background:
+    radial-gradient(circle at 50% 35%,rgba(255,76,108,.18),transparent 40%),
+    rgba(255,255,255,.03);
+  display:grid;
+  place-items:center;
+}
+.item-card img{
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
+  filter:drop-shadow(0 12px 24px rgba(0,0,0,.3));
+}
+.item-card .meta{padding:12px}
+.item-card .name{
+  font-size:13px;
+  line-height:1.5;
+  font-weight:700;
+  color:#f8f2f5;
+  overflow-wrap:anywhere;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  min-height:2.8em;
+}
+.item-card .type{margin-top:8px;color:#c7b4bc;font-size:12px}
+@keyframes itemIn{to{transform:none;opacity:1}}
+
+.history-card{padding:18px}
+.history-list{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:12px;
+}
+.history-btn{
+  border:none;
+  cursor:pointer;
+  padding:12px 14px;
+  border-radius:14px;
+  background:rgba(255,255,255,.04);
+  color:#f6e4ea;
+  border:1px solid rgba(255,255,255,.04);
+}
+
+.mobile-nav{display:none}
+.toast{
+  position:fixed;
+  right:20px;bottom:20px;
+  z-index:100;
+  padding:14px 16px;
+  border-radius:16px;
+  background:rgba(11,10,15,.92);
+  border:1px solid rgba(255,108,138,.18);
+  box-shadow:var(--shadow);
+  min-width:260px;
+  max-width:420px;
+  transform:translateY(24px);
+  opacity:0;
+  pointer-events:none;
+  transition:.35s;
+}
+.toast.show{transform:none;opacity:1}
+.toast strong{display:block;margin-bottom:6px;color:#ffd5de}
+
+.kamui{
+  position:fixed;
+  inset:0;
+  display:grid;
+  place-items:center;
+  pointer-events:none;
+  z-index:30;
+  opacity:0;
+}
+.kamui.play{animation:kamuiFade 1.2s ease}
+.kamui svg{
+  width:min(72vw,420px);
+  filter:drop-shadow(0 0 40px rgba(255,70,106,.35));
+  animation:kamuiZoom 1.2s ease;
+}
+@keyframes kamuiFade{0%{opacity:0}25%,55%{opacity:1}100%{opacity:0}}
+@keyframes kamuiZoom{0%{transform:scale(.4) rotate(-18deg)}100%{transform:scale(2.9) rotate(20deg)}}
+
+@media (max-width:1180px){
+  .app{grid-template-columns:1fr;padding:14px}
+  .sidebar{display:none}
+  .mobile-nav{display:flex;gap:10px;overflow:auto;padding-bottom:4px}
+  .dashboard,.hero,.profile-content{grid-template-columns:1fr}
+  .topbar{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:760px){
+  .hero-copy{padding:24px}
+  .hero{min-height:unset}
+  .hero-visual{min-height:260px}
+  .search-form{grid-template-columns:1fr}
+  .search-button{min-width:0}
+  .stage{min-height:320px}
+  .quick-stats,#itemsGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .panel-title{font-size:20px}
+  .hero-title{font-size:clamp(30px,10vw,46px)}
+  .pill{padding:10px 12px}
+}
+@media (max-width:480px){
+  .quick-stats,#itemsGrid{grid-template-columns:1fr 1fr}
+  .identity h3{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
 }
 </style>
 </head>
 <body>
-<div class="wall"></div>
+<div class="backdrop"></div>
 <canvas id="fx"></canvas>
 
-<main>
-<header>
-<div class="brand">TRUONGCODER_03</div>
-<h1>AVATAR SHOWCASE</h1>
-<div class="subtitle">ITACHI • SÓC NÂU</div>
-</header>
-
-<div class="panel">
-<form id="search">
-<input id="query" placeholder="Username hoặc ID Roblox"
-autocomplete="off" required>
-<button id="btn">TÌM KIẾM</button>
-</form>
-
-<div class="stage" id="stage">
-<div class="moon"></div>
-<svg class="eye" viewBox="0 0 200 200">
-<circle cx="100" cy="100" r="93" fill="none" stroke="#160008" stroke-width="7"/>
-<circle cx="100" cy="100" r="60" fill="none" stroke="#160008" stroke-width="3"/>
-<circle cx="100" cy="100" r="15" fill="#090006"/>
-<g fill="#100006">
-<path id="tomoe" d="M100 25 C145 31 146 61 117 65 C90 69 82 40 100 25Z"/>
-<use href="#tomoe" transform="rotate(120 100 100)"/>
-<use href="#tomoe" transform="rotate(240 100 100)"/>
-</g>
-</svg>
-<div class="smoke"></div>
-<div class="floor"></div>
-<img id="avatar" alt="Avatar Roblox" hidden>
-<div class="scan"></div>
-<div class="stage-label">UCHIHA • SHOWCASE</div>
+<div class="kamui" id="kamui">
+  <svg viewBox="0 0 280 150" aria-hidden="true">
+    <path d="M8 75 Q140 -38 272 75 Q140 188 8 75" fill="#f1d7d7" stroke="#1d0009" stroke-width="6"/>
+    <circle cx="140" cy="75" r="52" fill="#c00b30" stroke="#24010d" stroke-width="5"/>
+    <circle cx="140" cy="75" r="12" fill="#110008"/>
+    <g fill="#19000a">
+      <path id="bladeShape" d="M140 75 Q88 22 118 22 Q170 16 140 75"/>
+      <use href="#bladeShape" transform="rotate(120 140 75)"/>
+      <use href="#bladeShape" transform="rotate(240 140 75)"/>
+    </g>
+  </svg>
 </div>
 
-<div class="info">
-<div id="name">Chưa chọn nhân vật</div>
-<div id="username"></div>
-<a id="profile" target="_blank" rel="noopener" hidden>
-XEM HỒ SƠ ROBLOX ↗
-</a>
-</div>
-</div>
+<div class="toast" id="toast"></div>
 
-<div class="panel section">
-<div class="heading">
-<h2>TRANG PHỤC ĐANG MẶC</h2>
-<span id="count">0</span>
-</div>
-<p id="status">Nhập username Roblox để bắt đầu.</p>
-<div id="items"></div>
-</div>
-<footer>SÓC NÂU © TRUONGCODER_03</footer>
-</main>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="28" fill="#0e0006" stroke="#2b000f" stroke-width="3"/>
+          <circle cx="32" cy="32" r="11" fill="#140008"/>
+          <path d="M32 10c12 1 16 11 11 16-5 5-16 4-16-6 0-4 2-8 5-10z" fill="#140008"/>
+          <path d="M12 40c9-7 18-4 18 3 0 7-9 11-16 6-3-2-4-5-2-9z" fill="#140008"/>
+          <path d="M51 38c-9-7-18-4-18 3 0 7 9 11 16 6 3-2 4-5 2-9z" fill="#140008"/>
+        </svg>
+      </div>
+      <div>
+        <h1>SÓC NÂU</h1>
+        <p>Uchiha Avatar</p>
+      </div>
+    </div>
 
-<div id="cinema">
-<svg viewBox="0 0 300 160">
-<path d="M5 80 Q150 -45 295 80 Q150 205 5 80"
-fill="#d8c4c4" stroke="#170008" stroke-width="5"/>
-<circle cx="150" cy="80" r="65" fill="#bb0029"
-stroke="#1b0008" stroke-width="6"/>
-<circle cx="150" cy="80" r="13" fill="#090006"/>
-<g fill="#100006">
-<path id="blade" d="M150 80 Q84 15 122 20 Q185 12 150 80"/>
-<use href="#blade" transform="rotate(120 150 80)"/>
-<use href="#blade" transform="rotate(240 150 80)"/>
-</g>
-</svg>
+    <div>
+      <div class="nav-section-title">Hành trình của bạn</div>
+      <nav class="nav">
+        <a class="nav-btn active" href="#hero"><span class="dot"></span> Trang chủ</a>
+        <a class="nav-btn" href="#search"><span class="dot"></span> Tìm profile</a>
+        <a class="nav-btn" href="#profile"><span class="dot"></span> Hồ sơ</a>
+        <a class="nav-btn" href="#wardrobe"><span class="dot"></span> Trang phục</a>
+        <a class="nav-btn" href="#history"><span class="dot"></span> Lịch sử</a>
+      </nav>
+    </div>
+
+    <div class="side-card">
+      <small>Uchiha • V12</small>
+      <h3>Avatar Showcase HD</h3>
+      <p>Tra cứu avatar Roblox theo phong cách anime đỏ đen, hiệu ứng cực mạnh, tối ưu điện thoại và PC.</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="mobile-nav">
+      <a class="pill" href="#hero">Trang chủ</a>
+      <a class="pill" href="#search">Tìm kiếm</a>
+      <a class="pill" href="#profile">Hồ sơ</a>
+      <a class="pill" href="#wardrobe">Trang phục</a>
+      <a class="pill" href="#history">Lịch sử</a>
+    </div>
+
+    <div class="topbar">
+      <div class="crumb">🔥 Bản nâng cấp cinematic • Itachi edition • Tối ưu cho điện thoại</div>
+      <div class="actions">
+        <div class="pill"><span>Hiệu ứng:</span><span class="badge" id="fxState">Bật</span></div>
+        <div class="pill"><span>Chế độ:</span><span class="badge">HD</span></div>
+        <div class="pill"><span>Owner:</span><strong>TRUONGCODER_03</strong></div>
+      </div>
+    </div>
+
+    <section class="hero" id="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">TRUONGCODER_03 • ITACHI EDITION</div>
+        <h2 class="hero-title">Khám phá <em>nhân vật</em><br>theo phong cách Uchiha.</h2>
+        <p class="hero-sub">Nhập username Roblox hoặc User ID để hiện avatar toàn thân, hồ sơ cơ bản và toàn bộ trang phục đang mặc. Giao diện làm theo style anime chuyên nghiệp, hiệu ứng điện ảnh, đậm chất đỏ đen.</p>
+        <div class="hero-actions">
+          <a href="#search" class="btn primary">Tìm nhân vật ngay →</a>
+          <a href="#wardrobe" class="btn">Xem trang phục ↓</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="moon"></div>
+        <div class="fog"></div>
+        <div class="visual-frame">
+          <img class="hero-art" alt="Anime red hero" src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?auto=format&fit=crop&w=1400&q=80" />
+        </div>
+      </div>
+    </section>
+
+    <section class="search-card" id="search">
+      <div class="search-head">
+        <div>
+          <h2>Tra cứu avatar</h2>
+          <p>Không còn kiểu web lỏ. Bản này tập trung vào giao diện cinematic và tải trang phục Roblox thật.</p>
+        </div>
+        <div class="count-badge">Bản Pro</div>
+      </div>
+      <form class="search-form" id="searchForm">
+        <div class="input-wrap">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <input id="queryInput" placeholder="Nhập username Roblox hoặc User ID" autocomplete="off" required />
+        </div>
+        <button class="search-button" id="searchBtn" type="submit">TÌM NHÂN VẬT</button>
+      </form>
+    </section>
+
+    <section class="dashboard">
+      <section class="profile-card" id="profile">
+        <div class="profile-header">
+          <div>
+            <h3 class="panel-title">Hồ sơ nhân vật</h3>
+            <div class="muted">Avatar toàn thân • hiệu ứng xuất hiện • hồ sơ gọn đẹp</div>
+          </div>
+          <div class="count-badge" id="profileState">Chưa tải</div>
+        </div>
+
+        <div class="profile-content">
+          <div class="stage" id="stage">
+            <div class="red-moon"></div>
+            <div class="ring"></div>
+            <div class="scanner"></div>
+            <div class="avatar-wrap">
+              <img id="avatarImage" alt="Avatar Roblox" />
+            </div>
+            <div class="pedestal"></div>
+          </div>
+
+          <div class="profile-info">
+            <div class="identity">
+              <h3 id="displayName">Chưa chọn nhân vật</h3>
+              <div class="handle" id="handleText">@username • ID</div>
+              <div class="bio" id="bioText">Nhập tên Roblox để bắt đầu tra cứu. Web này sẽ lấy avatar và danh sách trang phục đang mặc từ Roblox.</div>
+            </div>
+
+            <div class="quick-stats">
+              <div class="stat-box">
+                <div class="stat-label">Trang phục</div>
+                <div class="stat-value" id="itemCount">0</div>
+                <div class="stat-sub">Số món đang mặc</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Trạng thái</div>
+                <div class="stat-value" id="stateValue">—</div>
+                <div class="stat-sub">Kết quả tìm kiếm</div>
+              </div>
+            </div>
+
+            <div class="status-line" id="statusLine">Sẵn sàng. Hãy nhập username Roblox hoặc User ID ở phía trên.</div>
+
+            <div class="link-row">
+              <a class="link-chip" id="profileLink" href="https://www.roblox.com" target="_blank" rel="noopener">MỞ HỒ SƠ ROBLOX ↗</a>
+              <button class="link-chip btn" id="retryBtn" type="button">TẢI LẠI</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wardrobe-card" id="wardrobe">
+        <div class="wardrobe-head">
+          <div>
+            <h3 class="panel-title">Trang phục đang mặc</h3>
+            <div class="muted">Hiện thumbnail thật của các món đồ Roblox đang mặc</div>
+          </div>
+          <div class="count-badge" id="wardrobeCount">0 món</div>
+        </div>
+        <div id="itemsGrid"></div>
+      </section>
+    </section>
+
+    <section class="history-card" id="history">
+      <h3 class="panel-title">Lịch sử tìm kiếm</h3>
+      <div class="muted">Nhấn vào tên cũ để tìm lại nhanh</div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+  </main>
 </div>
 
 <script>
-const $=id=>document.getElementById(id);
-const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const cache=new Map();
-const limits=new Map();
+const $ = id => document.getElementById(id);
+const cache = new Map();
+let lastQuery = '';
+const state = { effects: true };
+const historyKey = 'socnau_uchiha_history_v1';
 
-async function api(service,path){
-const url='https://'+service+'.roproxy.com'+path;
-const saved=cache.get(url);
-if(saved&&Date.now()-saved.time<300000)return saved.data;
+const els = {
+  form: $('searchForm'),
+  input: $('queryInput'),
+  btn: $('searchBtn'),
+  stage: $('stage'),
+  avatar: $('avatarImage'),
+  display: $('displayName'),
+  handle: $('handleText'),
+  bio: $('bioText'),
+  status: $('statusLine'),
+  itemCount: $('itemCount'),
+  itemsGrid: $('itemsGrid'),
+  wardrobeCount: $('wardrobeCount'),
+  profileLink: $('profileLink'),
+  profileState: $('profileState'),
+  stateValue: $('stateValue'),
+  retryBtn: $('retryBtn'),
+  historyList: $('historyList'),
+  toast: document.getElementById('toast'),
+  kamui: $('kamui'),
+  fxState: $('fxState')
+};
 
-if((limits.get(service)||0)>Date.now()){
-throw Error('API '+service+' đang giới hạn yêu cầu.');
+function showToast(title, message){
+  els.toast.innerHTML = `<strong>${title}</strong><div>${message}</div>`;
+  els.toast.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => els.toast.classList.remove('show'), 3200);
 }
 
-const controller=new AbortController();
-const timer=setTimeout(()=>controller.abort(),15000);
+function playKamui(){
+  if(!state.effects) return;
+  els.kamui.classList.remove('play');
+  void els.kamui.offsetWidth;
+  els.kamui.classList.add('play');
+}
 
-try{
-const r=await fetch(url,{
-credentials:'omit',
-signal:controller.signal
+async function api(service, path){
+  const url = `https://${service}.roproxy.com${path}`;
+  if(cache.has(url)) return cache.get(url);
+  const res = await fetch(url, { credentials:'omit' });
+  if(res.status === 429) throw new Error('API Roblox đang giới hạn tạm thời. Chờ chút rồi thử lại.');
+  if(!res.ok) throw new Error(`${service} HTTP ${res.status}`);
+  const data = await res.json();
+  cache.set(url, data);
+  return data;
+}
+
+async function findUser(query){
+  if(/^\d+$/.test(query)) return api('users', `/v1/users/${query}`);
+  const data = await api('users', `/v1/users/search?keyword=${encodeURIComponent(query)}&limit=10`);
+  const exact = data.data?.find(u => u.name.toLowerCase() === query.toLowerCase());
+  if(exact) return exact;
+  if(data.data?.length) return data.data[0];
+  throw new Error('Không tìm thấy username Roblox.');
+}
+
+async function loadAvatarImage(userId){
+  const data = await api('thumbnails', `/v1/users/avatar?userIds=${userId}&size=720x720&format=Png&isCircular=false`);
+  const url = data.data?.[0]?.imageUrl;
+  if(!url) throw new Error('Không lấy được ảnh avatar.');
+  els.avatar.classList.remove('show');
+  els.avatar.src = url;
+  await els.avatar.decode().catch(()=>{});
+  requestAnimationFrame(() => els.avatar.classList.add('show'));
+}
+
+async function loadWearingAssets(userId){
+  const avatar = await api('avatar', `/v1/users/${userId}/avatar`);
+  const assets = [...new Map((avatar.assets || []).map(a => [a.id, a])).values()];
+  return assets;
+}
+
+async function loadAssetThumbs(assets){
+  const thumbs = new Map();
+  for(let i=0;i<assets.length;i+=50){
+    const ids = assets.slice(i, i+50).map(a => a.id).join(',');
+    if(!ids) continue;
+    const t = await api('thumbnails', `/v1/assets?assetIds=${ids}&size=420x420&format=Png&isCircular=false`);
+    for(const item of t.data || []){
+      if(item.imageUrl) thumbs.set(item.targetId, item.imageUrl);
+    }
+  }
+  return thumbs;
+}
+
+function setLoading(isLoading){
+  els.btn.disabled = isLoading;
+  els.stage.classList.toggle('loading', isLoading);
+  els.profileState.textContent = isLoading ? 'Đang tải' : 'Đã tải';
+  els.stateValue.textContent = isLoading ? '...' : 'OK';
+}
+
+function clearItems(){
+  els.itemsGrid.innerHTML = '';
+  els.itemCount.textContent = '0';
+  els.wardrobeCount.textContent = '0 món';
+}
+
+function renderItems(assets, thumbs){
+  clearItems();
+  assets.forEach((asset, index) => {
+    const card = document.createElement('a');
+    card.className = 'item-card';
+    card.href = `https://www.roblox.com/catalog/${asset.id}`;
+    card.target = '_blank';
+    card.rel = 'noopener';
+    card.style.animationDelay = `${Math.min(index * 35, 450)}ms`;
+    card.innerHTML = `
+      <div class="thumb"><img alt="${(asset.name || 'Item').replace(/"/g,'&quot;')}" src="${thumbs.get(asset.id) || ''}"></div>
+      <div class="meta">
+        <div class="name">${asset.name || ('Asset ' + asset.id)}</div>
+        <div class="type">${asset.assetType?.name || asset.assetType?.displayName || 'Roblox item'}</div>
+      </div>
+    `;
+    els.itemsGrid.appendChild(card);
+  });
+  els.itemCount.textContent = String(assets.length);
+  els.wardrobeCount.textContent = `${assets.length} món`;
+}
+
+function pushHistory(value){
+  const history = JSON.parse(localStorage.getItem(historyKey) || '[]').filter(x => x !== value);
+  history.unshift(value);
+  localStorage.setItem(historyKey, JSON.stringify(history.slice(0,8)));
+  renderHistory();
+}
+
+function renderHistory(){
+  const history = JSON.parse(localStorage.getItem(historyKey) || '[]');
+  els.historyList.innerHTML = '';
+  if(!history.length){
+    els.historyList.innerHTML = '<div class="muted">Chưa có lịch sử tìm kiếm.</div>';
+    return;
+  }
+  history.forEach(item => {
+    const btn = document.createElement('button');
+    btn.className = 'history-btn';
+    btn.type = 'button';
+    btn.textContent = item;
+    btn.addEventListener('click', () => {
+      els.input.value = item;
+      runSearch(item);
+    });
+    els.historyList.appendChild(btn);
+  });
+}
+
+async function runSearch(raw){
+  const query = (raw || els.input.value).trim().replace(/^@/, '');
+  if(!query) return;
+  lastQuery = query;
+  setLoading(true);
+  playKamui();
+  els.display.textContent = 'Đang tìm nhân vật...';
+  els.handle.textContent = '@username • ID';
+  els.bio.textContent = 'Đang kết nối Roblox và dựng giao diện hồ sơ...';
+  els.status.textContent = 'Đang tìm tài khoản...';
+  els.avatar.classList.remove('show');
+  clearItems();
+
+  try{
+    const user = await findUser(query);
+    els.display.textContent = user.displayName || user.name;
+    els.handle.textContent = `@${user.name} • ID ${user.id}`;
+    els.profileLink.href = `https://www.roblox.com/users/${user.id}/profile`;
+    els.bio.textContent = 'Hồ sơ đã được tải. Cuộn xuống để xem toàn bộ trang phục đang mặc. Giao diện này chỉ tập trung vào profile và outfit, không lấy túi đồ game.';
+    els.status.textContent = 'Đang tải ảnh avatar và vật phẩm...';
+
+    const [_, assets] = await Promise.all([
+      loadAvatarImage(user.id),
+      loadWearingAssets(user.id)
+    ]);
+
+    const thumbs = await loadAssetThumbs(assets);
+    renderItems(assets, thumbs);
+
+    els.status.textContent = `Đã tải xong ${assets.length} vật phẩm đang mặc.`;
+    els.stateValue.textContent = 'LIVE';
+    els.profileState.textContent = 'Hoàn tất';
+    pushHistory(query);
+    showToast('Tải thành công', `Đã dựng profile của ${user.displayName || user.name}.`);
+  }catch(err){
+    els.display.textContent = 'Không tải được nhân vật';
+    els.status.textContent = 'Lỗi: ' + err.message;
+    els.bio.textContent = 'Nếu Roblox hoặc RoProxy bị giới hạn thì web vẫn có thể báo lỗi. Chờ một lúc rồi thử lại.';
+    els.stateValue.textContent = 'ERR';
+    els.profileState.textContent = 'Lỗi';
+    showToast('Tải thất bại', err.message);
+  }finally{
+    setLoading(false);
+  }
+}
+
+els.form.addEventListener('submit', e => {
+  e.preventDefault();
+  runSearch();
 });
+els.retryBtn.addEventListener('click', () => runSearch(lastQuery));
+renderHistory();
 
-if(r.status===429){
-const h=r.headers.get('Retry-After');
-const n=Number(h);
-limits.set(service,Date.now()+1000*Math.max(30,n||0));
-throw Error('API '+service+' báo 429. Hãy thử lại sau.');
-}
-if(!r.ok)throw Error(service+' HTTP '+r.status);
-const data=await r.json();
-cache.set(url,{time:Date.now(),data});
-return data;
-}finally{clearTimeout(timer)}
-}
-
-async function findUser(q){
-if(/^\d+$/.test(q)){
-return api('users','/v1/users/'+q);
-}
-const result=await api('users',
-'/v1/users/search?keyword='+encodeURIComponent(q)+'&limit=10');
-const user=result.data?.find(
-u=>u.name.toLowerCase()===q.toLowerCase()
-);
-if(!user)throw Error('Không tìm thấy username chính xác. Thử User ID.');
-return user;
-}
-
-function cinematic(){
-$('cinema').classList.remove('play');
-void $('cinema').offsetWidth;
-$('cinema').classList.add('play');
-burst=1;
-}
-
-async function loadAvatar(id){
-const t=await api('thumbnails',
-'/v1/users/avatar?userIds='+id+
-'&size=420x420&format=Png&isCircular=false');
-
-const url=t.data?.[0]?.imageUrl;
-if(!url)throw Error('Ảnh avatar chưa sẵn sàng');
-
-$('avatar').src=url;
-await $('avatar').decode();
-$('avatar').hidden=false;
-$('avatar').classList.remove('reveal');
-void $('avatar').offsetWidth;
-$('avatar').classList.add('reveal');
-}
-
-async function loadItems(id){
-const result=await api('avatar','/v1/users/'+id+'/avatar');
-
-if(!Array.isArray(result.assets)){
-throw Error('API không trả về trang phục.');
-}
-
-const assets=[...new Map(result.assets.map(a=>[a.id,a])).values()];
-$('count').textContent=assets.length;
-const pictures=new Map();
-
-for(const [i,a] of assets.entries()){
-const link=document.createElement('a');
-link.className='item';
-link.style.animationDelay=Math.min(i*65,700)+'ms';
-link.href='https://www.roblox.com/catalog/'+a.id;
-link.target='_blank';
-link.rel='noopener';
-
-const img=document.createElement('img');
-img.alt='Ảnh vật phẩm';
-img.loading='lazy';
-
-const label=document.createElement('b');
-label.textContent=a.name||'Vật phẩm '+a.id;
-link.append(img,label);
-$('items').append(link);
-pictures.set(a.id,img);
-}
-
-for(let i=0;i<assets.length;i+=50){
-const ids=assets.slice(i,i+50).map(a=>a.id).join(',');
-const t=await api('thumbnails',
-'/v1/assets?assetIds='+ids+
-'&size=150x150&format=Png&isCircular=false');
-for(const p of t.data||[]){
-if(p.imageUrl&&pictures.has(p.targetId)){
-pictures.get(p.targetId).src=p.imageUrl;
-}
-}
-}
-return assets.length;
-}
-
-$('search').addEventListener('submit',async e=>{
-e.preventDefault();
-const q=$('query').value.trim().replace(/^@/,'');
-if(!q)return;
-
-$('btn').disabled=true;
-$('stage').classList.add('busy');
-$('avatar').hidden=true;
-$('profile').hidden=true;
-$('items').replaceChildren();
-$('count').textContent='0';
-$('name').textContent='Đang tìm nhân vật...';
-$('username').textContent='';
-$('status').textContent='Đang kết nối Roblox...';
-cinematic();
-
-try{
-const u=await findUser(q);
-$('name').textContent=u.displayName||u.name;
-$('username').textContent='@'+u.name+' • ID '+u.id;
-$('profile').href='https://www.roblox.com/users/'+u.id+'/profile';
-$('profile').hidden=false;
-
-const results=await Promise.allSettled([
-loadAvatar(u.id),loadItems(u.id)
-]);
-
-const errors=results.filter(r=>r.status==='rejected');
-$('status').textContent=errors.length
-?errors.map(r=>r.reason.message).join(' • ')
-:'Đã tải '+results[1].value+' vật phẩm đang mặc.';
-}catch(e){
-$('name').textContent='Không tải được tài khoản';
-$('status').textContent=e.message;
-}finally{
-$('btn').disabled=false;
-$('stage').classList.remove('busy');
-}
-});
-
-/* CANVAS CINEMATIC: TRO BỤI, LÔNG QUẠ, QUẠ BAY */
-const canvas=$('fx');
-const ctx=canvas.getContext('2d');
-let W,H,burst=0;
-let particles=[],birds=[];
+const canvas = $('fx');
+const ctx = canvas.getContext('2d');
+const sparks = [];
+const feathers = [];
+const crows = [];
+let stateEffects = true;
 
 function resize(){
-W=innerWidth;H=innerHeight;
-const d=Math.min(devicePixelRatio||1,2);
-canvas.width=W*d;canvas.height=H*d;
-ctx.setTransform(d,0,0,d,0,0);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = innerWidth * dpr;
+  canvas.height = innerHeight * dpr;
+  canvas.style.width = innerWidth + 'px';
+  canvas.style.height = innerHeight + 'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);
 }
-addEventListener('resize',resize);
+window.addEventListener('resize', resize);
 resize();
 
-function particle(){
-return{
-x:Math.random()*W,
-y:Math.random()*H,
-r:Math.random()*2+0.4,
-v:Math.random()*1.2+0.3,
-a:Math.random(),
-phase:Math.random()*6
-};
+function spawnSpark(){
+  return {
+    x: Math.random()*innerWidth,
+    y: Math.random()*innerHeight,
+    r: Math.random()*2.3+.4,
+    a: Math.random()*0.7+.12,
+    vy: Math.random()*-.55-.12,
+    drift:(Math.random()-.5)*.5
+  };
 }
-for(let i=0;i<90;i++)particles.push(particle());
-
-function bird(){
-return{
-x:-80-Math.random()*W,
-y:Math.random()*H*.75,
-s:Math.random()*.65+.35,
-v:Math.random()*2+1.5,
-p:Math.random()*6
-};
+function spawnFeather(){
+  return {
+    x: Math.random()*innerWidth,
+    y: Math.random()*innerHeight,
+    s: Math.random()*10+8,
+    a: Math.random()*Math.PI*2,
+    vy: Math.random()*0.6+0.35,
+    vx:(Math.random()-.5)*0.5,
+    spin:(Math.random()-.5)*0.02
+  };
 }
-for(let i=0;i<13;i++)birds.push(bird());
-
-function drawCrow(b,time){
-ctx.save();
-ctx.translate(b.x,b.y);
-ctx.scale(b.s,b.s);
-ctx.rotate(-.12);
-const f=Math.sin(time*.014+b.p)*20;
-ctx.fillStyle='#08070c';
-ctx.shadowColor='#9d142d';
-ctx.shadowBlur=3;
-ctx.beginPath();
-ctx.moveTo(-5,3);
-ctx.bezierCurveTo(-20,-18-f,-45,-26-f,-72,-8-f);
-ctx.lineTo(-52,6-f);
-ctx.lineTo(-62,12-f);
-ctx.lineTo(-37,10-f);
-ctx.lineTo(-42,20-f);
-ctx.lineTo(-15,16);
-ctx.lineTo(0,26);
-ctx.lineTo(12,16);
-ctx.bezierCurveTo(24,9,40,-10-f,68,-14-f);
-ctx.lineTo(44,6-f);
-ctx.lineTo(51,13-f);
-ctx.lineTo(22,17);
-ctx.closePath();ctx.fill();
-ctx.beginPath();ctx.ellipse(4,4,9,15,0,0,Math.PI*2);ctx.fill();
-ctx.beginPath();ctx.moveTo(0,-10);
-ctx.lineTo(19,-11);ctx.lineTo(8,-3);ctx.fill();
-ctx.restore();
+function spawnCrow(start){
+  return {
+    x: start ? -120 : Math.random()*innerWidth,
+    y: 80 + Math.random()*innerHeight*0.38,
+    speed: Math.random()*1.6+1.4,
+    scale: Math.random()*0.38+0.42,
+    phase: Math.random()*Math.PI*2
+  };
 }
 
-let last=0;
-function animate(time){
-const dt=Math.min((time-last)/16.67||1,2);
-last=time;
-ctx.clearRect(0,0,W,H);
+for(let i=0;i<90;i++) sparks.push(spawnSpark());
+for(let i=0;i<18;i++) feathers.push(spawnFeather());
+for(let i=0;i<8;i++) crows.push(spawnCrow(false));
 
-for(const p of particles){
-p.y-=p.v*dt*(1+burst*4);
-p.x+=Math.sin(time*.001+p.phase)*.6*dt;
+function drawCrow(c,t){
+  ctx.save();
+  ctx.translate(c.x, c.y);
+  ctx.scale(c.scale, c.scale);
+  ctx.rotate(-0.08);
+  const flap = Math.sin(t*0.01 + c.phase) * 18;
+  ctx.fillStyle = 'rgba(10,10,14,.9)';
+  ctx.shadowColor = 'rgba(255,50,90,.18)';
+  ctx.shadowBlur = 10;
 
-if(p.y<-10){p.y=H+10;p.x=Math.random()*W}
-ctx.globalAlpha=.2+p.a*.6;
-ctx.fillStyle='#ff4965';
-ctx.shadowColor='#ff003c';ctx.shadowBlur=8;
-ctx.beginPath();
-ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-ctx.fill();
-}
-ctx.shadowBlur=0;
-ctx.globalAlpha=.8;
+  ctx.beginPath();
+  ctx.moveTo(-3,4);
+  ctx.bezierCurveTo(-18,-14-flap,-40,-22-flap,-68,-8-flap);
+  ctx.lineTo(-46,5-flap);
+  ctx.lineTo(-56,12-flap);
+  ctx.lineTo(-32,11-flap);
+  ctx.lineTo(-42,18-flap);
+  ctx.lineTo(-12,16);
+  ctx.lineTo(0,25);
+  ctx.lineTo(12,16);
+  ctx.bezierCurveTo(24,10,38,-8-flap,66,-14-flap);
+  ctx.lineTo(43,6-flap);
+  ctx.lineTo(49,13-flap);
+  ctx.lineTo(20,18);
+  ctx.closePath();
+  ctx.fill();
 
-for(let i=0;i<birds.length;i++){
-const b=birds[i];
-b.x+=b.v*dt*(1+burst*3);
-drawCrow(b,time);
-if(b.x>W+100)birds[i]=bird();
-}
-ctx.globalAlpha=1;
-burst*=.97;
-requestAnimationFrame(animate);
+  ctx.beginPath();
+  ctx.ellipse(5,4,10,14,0,0,Math.PI*2);
+  ctx.fill();
+
+  ctx.beginPath();
+  ctx.moveTo(4,-10);
+  ctx.lineTo(20,-11);
+  ctx.lineTo(9,-3);
+  ctx.fill();
+  ctx.restore();
 }
 
-if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-requestAnimationFrame(animate);
+function loop(t){
+  if(!stateEffects){
+    ctx.clearRect(0,0,innerWidth,innerHeight);
+    requestAnimationFrame(loop);
+    return;
+  }
+
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+
+  for(const s of sparks){
+    s.y += s.vy;
+    s.x += s.drift;
+    if(s.y < -10){
+      Object.assign(s, spawnSpark(), { y: innerHeight+10 });
+    }
+    if(s.x < -10) s.x = innerWidth + 10;
+    if(s.x > innerWidth+10) s.x = -10;
+    ctx.globalAlpha = s.a;
+    ctx.fillStyle = '#ff6a84';
+    ctx.shadowColor = 'rgba(255,55,95,.45)';
+    ctx.shadowBlur = 10;
+    ctx.beginPath();
+    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fill();
+  }
+
+  ctx.shadowBlur = 0;
+
+  for(const f of feathers){
+    f.y += f.vy;
+    f.x += f.vx;
+    f.a += f.spin;
+    if(f.y > innerHeight + 30){
+      Object.assign(f, spawnFeather(), { y: -20 });
+    }
+    ctx.save();
+    ctx.translate(f.x,f.y);
+    ctx.rotate(f.a);
+    ctx.globalAlpha = .22;
+    ctx.fillStyle = '#2f0c16';
+    ctx.beginPath();
+    ctx.ellipse(0,0,f.s*.32,f.s,0,0,Math.PI*2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  for(let i=0;i<crows.length;i++){
+    const c = crows[i];
+    c.x += c.speed;
+    if(c.x > innerWidth + 120) crows[i] = spawnCrow(true);
+    drawCrow(c,t);
+  }
+
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(loop);
 }
+requestAnimationFrame(loop);
+
+$('fxState').parentElement.addEventListener('click', () => {
+  stateEffects = !stateEffects;
+  els.fxState.textContent = stateEffects ? 'Bật' : 'Tắt';
+  showToast('Hiệu ứng', stateEffects ? 'Đã bật hiệu ứng cinematic.' : 'Đã tắt hiệu ứng cinematic.');
+});
 </script>
 </body>
 </html>
